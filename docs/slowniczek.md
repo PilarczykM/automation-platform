@@ -1,6 +1,6 @@
 # Słowniczek
 
-Pojęcia, które pojawiają się w szkoleniu, z odniesieniem do pracy testera manualnego. W nawiasie moduł, w którym pojęcie pojawia się pierwszy raz. Nie musisz uczyć się tej strony na pamięć: wracaj do niej, gdy trafisz na nieznane słowo.
+Słowniczek pojęć technicznych i testowych z odniesieniem do codziennej pracy QA.
 
 ## Terminal i narzędzia
 
@@ -24,7 +24,7 @@ Szczegóły: [praca z branchami](praca-z-branchami.md).
 | Pojęcie | Co to jest |
 |---|---|
 | **repozytorium** | projekt z pełną historią zmian. |
-| **branch** | osobna wersja plików w tym samym repozytorium. Każdy moduł szkolenia to branch. |
+| **branch** | osobna wersja plików w tym samym repozytorium (np. branch roboczy dla nowego zadania). |
 | **commit** | zapisany stan plików z opisem, jak wersja dokumentu. |
 | **diff** | różnice między dwiema wersjami: `-` usunięte, `+` dodane. |
 | **stash** | schowek na niezapisane zmiany. |

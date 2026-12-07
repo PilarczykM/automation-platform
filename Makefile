@@ -26,7 +26,7 @@ help:
 	  '' \
 	  'Testy na działającej aplikacji (najpierw make up):' \
 	  '  make smoke              testy dymne Playwright' \
-	  '  make e2e                testy uczestnika z e2e/tests' \
+	  '  make e2e                testy Playwright z e2e/tests' \
 	  '  make lighthouse         Lighthouse (czyści dane aplikacji!)' \
 	  '  make smoke-docker, e2e-docker, lighthouse-docker   to samo w kontenerze' \
 	  '' \

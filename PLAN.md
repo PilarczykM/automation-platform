@@ -157,4 +157,4 @@ Każdy krok kończy się zielonymi testami. Kod Go usuwamy dopiero w kroku 9, wi
 - Czy zostawiamy `TRAINING_MODE` i `/api/test/reset` pod tą nazwą.
 - Docelowe progi Lighthouse i czy mierzymy też wersję mobilną.
 - Czy Angular ma mieć własne testy jednostkowe (Jest/Vitest), czy UI pokrywa wyłącznie Playwright.
-- Pipeline CI (GitLab/GitHub): build, testy .NET, e2e, smoke, Lighthouse.
+- Pipeline CI (GitHub Actions): build, testy .NET, e2e, smoke, Lighthouse.

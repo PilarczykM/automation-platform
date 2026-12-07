@@ -1,60 +1,67 @@
-# Worktime QA Dojo
+# Automation Platform
 
-Repozytorium szkoleniowe do nauki automatyzacji testów w **Playwright + TypeScript**. Jest przeznaczone dla testerów manualnych, którzy zaczynają przygodę z automatyzacją. Nie musisz umieć programować: wszystko, czego potrzebujesz, wyjaśniamy po drodze.
+Aplikacja webowa do ewidencji czasu pracy (pracownicy, realizacje zmian oraz importy plików CSV) rozwijana jako platforma do:
 
-Testujemy uproszczoną aplikację do ewidencji czasu pracy: pracownicy, realizacje (zaplanowane i przepracowane zmiany) oraz importy plików CSV. Odwzorowuje ona fragment projektu Worktime.
+1. Rozwoju prostej aplikacji webowej (**Angular** + **.NET 10** + **PostgreSQL 17**) oraz jej warstwy wizualnej.
+2. Pilnowania niezmienników domenowych i weryfikacji reguł biznesowych wieloma technikami testowymi:
+   - testy jednostkowe domeny i aplikacji (`Worktime.Domain.Tests`, `Worktime.Application.Tests`),
+   - testy architektury (`Worktime.ArchitectureTests`),
+   - testy kontraktowe i integracyjne na PostgreSQL z użyciem Testcontainers (`Worktime.Infrastructure.Tests`),
+   - testy HTTP/API na `TestServer` (`Worktime.Api.Tests`),
+   - testy Playwright: smoke, API, mocki (`page.route()`), UI oraz pełne flow E2E (`e2e/`),
+   - testy wydajnościowe / jakościowe Lighthouse (`e2e/lighthouse/`).
 
-## Jak zacząć
+## Szybki start (Docker)
 
-Materiał jest podzielony na moduły. Każdy moduł to osobny branch z instrukcją w `README.md`, zadaniami i miejscem na Twoje testy.
-
-Otwórz terminal (macOS: Cmd+Spacja → wpisz „Terminal” → Enter) i wpisz:
+Wymagany jest wyłącznie **Docker / Docker Compose** (brak konieczności lokalnej instalacji SDK czy Node.js).
 
 ```bash
-git clone https://gitlab.dta-iam-wt.randstad.pl/marcin.pilarczyk/worktime-qa-dojo.git
-cd worktime-qa-dojo
-git branch -r | grep -v HEAD | sed 's|^ *origin/||' | xargs -I{} git branch -q --track {} origin/{} 2>/dev/null
-git switch 00-srodowisko
+git clone https://github.com/PilarczykM/automation-platform.git
+cd automation-platform
+make up
 ```
 
-Środkowe polecenie tworzy lokalne kopie wszystkich branchy modułów. Bez niego polecenia z instrukcji, takie jak `git diff 01-pierwszy-test..01-pierwszy-test-rozwiazanie`, kończą się błędem „ambiguous argument”. Wystarczy wpisać je raz, zaraz po klonowaniu.
+Aplikacja będzie dostępna pod adresem `http://localhost:8080`.
 
-Nie masz jeszcze gita, terminala ani edytora? Moduł `00-srodowisko` zaczyna się od sekcji „Zanim zaczniesz”, która prowadzi przez instalację krok po kroku. Jego README możesz przeczytać w GitLabie: wybierz branch `00-srodowisko` na liście branchy.
+Domyślne konta startowe:
+- `admin` / `admin123` (rola `ADMIN`)
+- `viewer` / `viewer123` (rola `VIEWER`)
 
-| Moduł | Czego się uczysz |
-|---|---|
-| `00-srodowisko` | Docker i Docker Compose: jak uruchomić aplikację i co robi każdy plik |
-| `01-pierwszy-test` | pierwszy test UI bez logowania, raport, tryb UI, celowe zepsucie testu |
-| `02-api` | testy API: dlaczego są ważne i dużo szybsze od testów przez przeglądarkę |
-| `03-storagestate` | logowanie raz dla wielu testów, dwie role użytkowników |
-| `04-mocki` | podmiana odpowiedzi serwera i czego mock nie wykryje |
-| `05-e2e` | jedno pełne flow biznesowe od przygotowania danych do sprzątania |
-| `06-refaktor` | Page Object Model i fixtures jako odpowiedź na duplikację |
-| `07-code-review` | przegląd kodu testów ręcznie i z pomocą AI |
+Zatrzymanie stosu:
 
-Każdy moduł ma dwa branche:
+```bash
+make down
+```
 
-- `NN-temat` zawiera zadania do wykonania,
-- `NN-temat-rozwiazanie` zawiera propozycję rozwiązania z wyjaśnieniem.
+## Uruchamianie testów
 
-Każdy moduł startuje z rozwiązania poprzedniego. Swoją pracę zapisuj na własnym branchu (`moje/NN-temat`), żeby jej nie zgubić przy przejściu do kolejnego modułu. Jak to zrobić, opisuje [praca z branchami](docs/praca-z-branchami.md).
+### Testy backendu (.NET 10 w kontenerze)
 
-Podgląd rozwiązania: `git diff 01-pierwszy-test..01-pierwszy-test-rozwiazanie`.
+```bash
+docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/dotnet/sdk:10.0 bash -c \
+  'dotnet build backend/Worktime.slnx && for p in Worktime.Domain.Tests Worktime.Application.Tests Worktime.Api.Tests Worktime.ArchitectureTests; do dotnet test --no-build backend/tests/$p || exit 1; done'
+```
 
-## Mentor AI
+Sprawdzenie formatowania:
 
-Jeśli korzystasz z [Claude Code](https://code.claude.com/docs), w tym repozytorium działa on jako mentor. Nie rozwiązuje zadań za Ciebie: dopytuje, co już sprawdziłeś, naprowadza i podpowiada, gdzie szukać. Gdy napiszesz „nie rozumiem”, wytłumaczy zadanie razem z kodem, a potem da Ci małą zmianę do zrobienia samodzielnie.
+```bash
+docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/dotnet/sdk:10.0 \
+  dotnet format backend/Worktime.slnx --verify-no-changes
+```
 
-Komendy (wpisz `/` w Claude Code):
+### Testy Playwright i Lighthouse (Docker)
 
-- `/podpowiedz`: jedna podpowiedź do zadania, mocniejsza przy każdym kolejnym użyciu,
-- `/quiz`: kilka pytań sprawdzających, czy rozumiesz bieżący moduł,
-- `/sprawdz-moj-test`: przegląd Twojego testu; mentor wskaże problemy, ale poprawki zostawi Tobie.
+Przy uruchomionej aplikacji (`make up`):
+
+```bash
+make smoke-docker        # testy dymne (e2e/smoke/)
+make e2e-docker          # testy API, mocków, UI i E2E (e2e/tests/)
+make lighthouse-docker   # audyt Lighthouse (czyści dane aplikacji)
+```
 
 ## Dokumentacja
 
-- [docs/praca-z-branchami.md](docs/praca-z-branchami.md): przechodzenie między modułami, zapisywanie pracy, porównanie z rozwiązaniem, merge request.
-- [docs/slowniczek.md](docs/slowniczek.md): pojęcia ze szkolenia z odniesieniem do testów manualnych. Zajrzyj tam, gdy trafisz na nieznane słowo.
-- [docs/aplikacja.md](docs/aplikacja.md): uruchomienie, konta, API, kody błędów i elementy UI przydatne w testach.
-- [docs/specyfikacja-aplikacji.md](docs/specyfikacja-aplikacji.md): reguły biznesowe (P1, R3…), które sprawdzają testy. To Twoja „dokumentacja wymagań”.
-- [docs/utrzymanie.md](docs/utrzymanie.md): dla opiekunów repozytorium (architektura, TDD, propagacja branchy).
+- [docs/specyfikacja-aplikacji.md](docs/specyfikacja-aplikacji.md) — reguły biznesowe i niezmienniki domenowe (`P1`, `R3`, `I1`, `U1`–`U3` itd.).
+- [docs/aplikacja.md](docs/aplikacja.md) — konta, endpointy API, kody błędów i selektory UI.
+- [docs/traceability.md](docs/traceability.md) — macierz pokrycia reguł testami na kolejnych warstwach.
+- [docs/utrzymanie.md](docs/utrzymanie.md) — architektura backendu i frontendu oraz konwencje kodu.

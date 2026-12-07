@@ -1,4 +1,4 @@
-name: worktime-qa-dojo
+name: automation-platform
 
 services:
   db:

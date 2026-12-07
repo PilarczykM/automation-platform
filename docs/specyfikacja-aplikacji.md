@@ -1,10 +1,8 @@
-# Aplikacja szkoleniowa: pracownicy, realizacje i czas pracy
+# Specyfikacja aplikacji: pracownicy, realizacje i czas pracy
 
 ## Cel
 
-Uproszczony model systemu do ewidencji czasu pracy pracowników tymczasowych. Służy jako środowisko treningowe do nauki automatyzacji testów i nie jest docelowym produktem. Reguły są celowo proste i jednoznaczne, żeby każdą dało się sprawdzić testem.
-
-Backend i frontend są identyczne na wszystkich branchach szkoleniowych. Branche różnią się wyłącznie materiałem do nauki, testami i zadaniami.
+Uproszczony model systemu do ewidencji czasu pracy pracowników tymczasowych. Reguły są celowo proste i jednoznaczne, żeby każdą dało się sprawdzić testem na poziomie domeny, API oraz UI.
 
 Decyzje oznaczone wcześniej jako „propozycja” zostały przyjęte przy implementacji (R8 = 31 dni, osobny status `DUPLIKAT_W_PLIKU`, `409` dla konfliktów stanu, endpointy jak w szkicu). Doprecyzowania z implementacji są w sekcji 9.
 
@@ -151,7 +149,7 @@ Jeśli wiersz ma kilka błędów, zgłaszamy pierwszy według kolejności:
 ### Co zmieniono celowo
 
 - **Osobne statusy importu.** Prawdziwy system ma jeden status (`EMPLOYEE_RELATION_NOT_FOUND`) zarówno dla nieistniejącego, jak i nieaktywnego pracownika. Tu rozdzielamy je, żeby dało się przetestować każdą sytuację osobno.
-- **Reguły dla ręcznego dodawania i IC3.** Reguły ręcznego dodawania oraz wymóg istniejącej realizacji przy imporcie czasu pracy są założeniem modelu szkoleniowego, a nie odwzorowaniem prawdziwego systemu.
+- **Reguły dla ręcznego dodawania i IC3.** Reguły ręcznego dodawania oraz wymóg istniejącej realizacji przy imporcie czasu pracy są celowym uproszczeniem modelu domenowego.
 - **Pracownik zamiast relacji.** W prawdziwym systemie „pracownik” to relacja pracownika z klientem, a jego stan ma cztery wartości. Tu to zwykły pracownik z polem aktywny tak/nie.
 
 ---
@@ -165,10 +163,10 @@ Dwóch użytkowników zakładanych automatycznie przy starcie aplikacji:
 | `admin` | `admin123` | ADMIN | wszystkie operacje |
 | `viewer` | `viewer123` | VIEWER | tylko przegląd; brak jakichkolwiek operacji zapisu, w tym importów |
 
-Hasła są jawne, bo to środowisko szkoleniowe.
+Hasła są jawne na potrzeby środowiska deweloperskiego i testowego.
 
 - **U1.** Frontend ukrywa lub blokuje przyciski operacji, do których użytkownik nie ma uprawnień.
-- **U2.** Backend **niezależnie od frontendu** odrzuca każdą operację zapisu użytkownika VIEWER kodem `403`. To celowy materiał szkoleniowy: test UI pokaże brak przycisku, ale dopiero test API sprawdzi, czy zabezpieczenie naprawdę działa.
+- **U2.** Backend **niezależnie od frontendu** odrzuca każdą operację zapisu użytkownika VIEWER kodem `403`. Test UI sprawdza brak przycisku, a test API weryfikuje faktyczną blokadę po stronie serwera.
 - **U3.** Żądanie bez zalogowania zwraca `401`.
 
 ---
@@ -264,12 +262,6 @@ Przy `5xx` i braku połączenia z serwerem frontend pokazuje ogólny komunikat, 
 - `data-testid` tylko tam, gdzie role i etykiety nie wystarczą (np. wiersze tabel, komórki statusów importu).
 - Komunikaty błędów i sukcesu w obszarze z `role="alert"` lub `role="status"`.
 - Pełna lista `data-testid` i nazw przycisków w tabelach: [aplikacja.md](aplikacja.md#elementy-ui-przydatne-w-testach).
-
----
-
-## 8. Branche szkoleniowe
-
-Materiał szkolenia jest podzielony na moduły. Każdy moduł to para branchy: `NN-temat` (zadania) i `NN-temat-rozwiazanie` (rozwiązanie z wyjaśnieniem). Każdy kolejny moduł startuje z rozwiązania poprzedniego. Jak przechodzić między modułami, opisuje [praca z branchami](praca-z-branchami.md). Zasady utrzymania branchy są w [docs/utrzymanie.md](utrzymanie.md#branche-szkoleniowe).
 
 ---
 

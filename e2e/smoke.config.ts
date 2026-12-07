@@ -1,5 +1,5 @@
-// Testy dymne zespołu: sprawdzają, że aplikacja działa po każdej zmianie na main.
-// To nie jest materiał modułów szkoleniowych – testy uczestnika są w tests/ (playwright.config.ts).
+// Testy dymne: sprawdzają, że aplikacja działa po każdej zmianie na main.
+// Pełny zestaw testów znajduje się w tests/ (playwright.config.ts).
 // Uruchomienie: npx playwright test -c smoke.config.ts   (albo: make smoke)
 import { defineConfig, devices } from '@playwright/test';
 import { storageStatePath } from './smoke/global-setup';

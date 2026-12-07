@@ -1,11 +1,10 @@
-# Worktime QA Dojo — aplikacja szkoleniowa: pracownicy, realizacje i czas pracy
+# Automation Platform — aplikacja: pracownicy, realizacje i czas pracy
 
-Uproszczony system ewidencji czasu pracy, który służy za środowisko do nauki automatyzacji testów (Playwright + TypeScript). Ten dokument jest dla uczestnika szkolenia: jak uruchomić aplikację, jakie ma konta, API, kody błędów i elementy przydatne w testach.
+Uproszczony system ewidencji czasu pracy (Playwright + TypeScript, .NET 10, Angular). Dokumentacja techniczna: jak uruchomić aplikację, jakie ma konta, API, kody błędów i elementy przydatne w testach.
 
-- Reguły biznesowe (P1, R3…) opisuje [specyfikacja](specyfikacja-aplikacji.md). To Twoja „dokumentacja wymagań”.
-- Pojęcia ze szkolenia wyjaśnia [słowniczek](slowniczek.md).
-- Jak przechodzić między modułami i nie zgubić swojej pracy: [praca z branchami](praca-z-branchami.md).
-- Architektura, TDD, propagacja branchy i inne sprawy dla opiekunów repozytorium są w [docs/utrzymanie.md](utrzymanie.md). Uczestnik nie musi tego czytać.
+- Reguły biznesowe i niezmienniki domenowe (P1, R3…) opisuje [specyfikacja](specyfikacja-aplikacji.md).
+- Podstawowe pojęcia wyjaśnia [słowniczek](slowniczek.md).
+- Architektura i zasady utrzymania są w [docs/utrzymanie.md](utrzymanie.md).
 
 ## Szybki start
 
@@ -29,15 +28,15 @@ W `e2e/` są dwa niezależne zestawy testów, które korzystają z jednego `pack
 
 | Zestaw | Katalog | Konfiguracja | Po co |
 |---|---|---|---|
-| testy uczestnika | `e2e/tests/` | `playwright.config.ts` (domyślna) | materiał modułów szkoleniowych; na `main` pusty |
-| testy dymne zespołu | `e2e/smoke/` | `smoke.config.ts` | pilnują, że aplikacja działa po zmianie na `main` |
+| testy Playwright | `e2e/tests/` | `playwright.config.ts` (domyślna) | testy API, mocków, UI i E2E |
+| testy dymne | `e2e/smoke/` | `smoke.config.ts` | pilnują, że aplikacja działa po zmianie na `main` |
 
-Swoje testy piszesz w `e2e/tests/`. Katalogu `e2e/smoke/` nie zmieniaj.
+Nowe testy dodawaj w `e2e/tests/`.
 
 ```bash
 make up
-make e2e            # testy uczestnika, lokalny Node (npm ci, Chromium, playwright test)
-make e2e-docker     # testy uczestnika w kontenerze mcr.microsoft.com/playwright (profil "e2e")
+make e2e            # testy Playwright, lokalny Node (npm ci, Chromium, playwright test)
+make e2e-docker     # testy Playwright w kontenerze mcr.microsoft.com/playwright (profil "e2e")
 make smoke          # testy dymne, lokalny Node
 make smoke-docker   # testy dymne w kontenerze
 ```

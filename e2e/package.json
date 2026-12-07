@@ -1,5 +1,5 @@
 {
-  "name": "worktime-qa-dojo-e2e",
+  "name": "automation-platform-e2e",
   "private": true,
   "type": "module",
   "scripts": {

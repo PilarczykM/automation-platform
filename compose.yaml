@@ -1,0 +1,88 @@
+name: worktime-qa-dojo
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://app:app@db:5432/app?sslmode=disable
+      TRAINING_MODE: "true"
+      PORT: "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "dotnet", "Worktime.Api.dll", "healthcheck"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  playwright:
+    profiles: ["e2e"]
+    image: mcr.microsoft.com/playwright:v1.63.0-noble
+    working_dir: /e2e
+    network_mode: service:app
+    environment:
+      BASE_URL: http://localhost:8080
+      CI: "true"
+    volumes:
+      - ./e2e:/e2e
+    command: ["sh", "-c", "npm ci && npx playwright test --pass-with-no-tests"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  smoke:
+    profiles: ["e2e"]
+    image: mcr.microsoft.com/playwright:v1.63.0-noble
+    working_dir: /e2e
+    network_mode: service:app
+    environment:
+      BASE_URL: http://localhost:8080
+      CI: "true"
+    volumes:
+      - ./e2e:/e2e
+    command: ["sh", "-c", "npm ci && npx playwright test -c smoke.config.ts"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  lighthouse:
+    profiles: ["e2e"]
+    image: mcr.microsoft.com/playwright:v1.63.0-noble
+    working_dir: /lighthouse
+    network_mode: service:app
+    environment:
+      BASE_URL: http://localhost:8080
+    volumes:
+      - ./e2e/lighthouse:/lighthouse
+    command: ["sh", "-c", "npm ci && npm run lighthouse"]
+    depends_on:
+      app:
+        condition: service_healthy

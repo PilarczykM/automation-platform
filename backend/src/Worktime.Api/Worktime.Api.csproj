@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Worktime.Application\Worktime.Application.csproj" />
+    <ProjectReference Include="..\Worktime.Infrastructure\Worktime.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Worktime.Api.Tests" />
+  </ItemGroup>
+
+</Project>

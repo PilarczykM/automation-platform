@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Worktime.Api/Worktime.Api.csproj" />
+    <Project Path="src/Worktime.Application/Worktime.Application.csproj" />
+    <Project Path="src/Worktime.Domain/Worktime.Domain.csproj" />
+    <Project Path="src/Worktime.Infrastructure/Worktime.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Worktime.Api.Tests/Worktime.Api.Tests.csproj" />
+    <Project Path="tests/Worktime.Application.Tests/Worktime.Application.Tests.csproj" />
+    <Project Path="tests/Worktime.ArchitectureTests/Worktime.ArchitectureTests.csproj" />
+    <Project Path="tests/Worktime.Domain.Tests/Worktime.Domain.Tests.csproj" />
+    <Project Path="tests/Worktime.Infrastructure.Tests/Worktime.Infrastructure.Tests.csproj" />
+    <Project Path="tests/Worktime.Testing/Worktime.Testing.csproj" />
+  </Folder>
+</Solution>

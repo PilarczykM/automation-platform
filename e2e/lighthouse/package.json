@@ -1,0 +1,14 @@
+{
+  "name": "worktime-qa-dojo-lighthouse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node seed.mjs",
+    "lighthouse": "node seed.mjs && lhci autorun"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.16.1",
+    "playwright-core": "1.63.0",
+    "puppeteer-core": "26.0.0"
+  }
+}
